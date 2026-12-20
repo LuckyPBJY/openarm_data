@@ -1,0 +1,70 @@
+{
+  "episode_0.hdf5": {
+    "start": 28,
+    "end": 318
+  },
+  "episode_1.hdf5": {
+    "start": 15,
+    "end": 326
+  },
+  "episode_10.hdf5": {
+    "start": 18,
+    "end": 300
+  },
+  "episode_11.hdf5": {
+    "start": 19,
+    "end": 296
+  },
+  "episode_12.hdf5": {
+    "start": 22,
+    "end": 305
+  },
+  "episode_13.hdf5": {
+    "start": 21,
+    "end": 304
+  },
+  "episode_14.hdf5": {
+    "start": 19,
+    "end": 330
+  },
+  "episode_15.hdf5": {
+    "start": 19,
+    "end": 315
+  },
+  "episode_16.hdf5": {
+    "start": 20,
+    "end": 383
+  },
+  "episode_2.hdf5": {
+    "start": 21,
+    "end": 312
+  },
+  "episode_3.hdf5": {
+    "start": 19,
+    "end": 328
+  },
+  "episode_4.hdf5": {
+    "start": 23,
+    "end": 317
+  },
+  "episode_5.hdf5": {
+    "start": 21,
+    "end": 318
+  },
+  "episode_6.hdf5": {
+    "start": 19,
+    "end": 324
+  },
+  "episode_7.hdf5": {
+    "start": 18,
+    "end": 294
+  },
+  "episode_8.hdf5": {
+    "start": 17,
+    "end": 355
+  },
+  "episode_9.hdf5": {
+    "start": 19,
+    "end": 335
+  }
+}

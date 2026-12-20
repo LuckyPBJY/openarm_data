@@ -1,0 +1,1102 @@
+{
+  "episode_1.hdf5": {
+    "start": 57,
+    "end": 776
+  },
+  "episode_10.hdf5": {
+    "start": 56,
+    "end": 924
+  },
+  "episode_100.hdf5": {
+    "start": 60,
+    "end": 1011
+  },
+  "episode_101.hdf5": {
+    "start": 72,
+    "end": 901
+  },
+  "episode_102.hdf5": {
+    "start": 196,
+    "end": 959
+  },
+  "episode_103.hdf5": {
+    "start": 63,
+    "end": 934
+  },
+  "episode_104.hdf5": {
+    "start": 59,
+    "end": 1076
+  },
+  "episode_105.hdf5": {
+    "start": 66,
+    "end": 900
+  },
+  "episode_106.hdf5": {
+    "start": 66,
+    "end": 869
+  },
+  "episode_107.hdf5": {
+    "start": 62,
+    "end": 692
+  },
+  "episode_108.hdf5": {
+    "start": 61,
+    "end": 563
+  },
+  "episode_109.hdf5": {
+    "start": 55,
+    "end": 619
+  },
+  "episode_11.hdf5": {
+    "start": 52,
+    "end": 737
+  },
+  "episode_110.hdf5": {
+    "start": 58,
+    "end": 703
+  },
+  "episode_111.hdf5": {
+    "start": 65,
+    "end": 843
+  },
+  "episode_113.hdf5": {
+    "start": 75,
+    "end": 876
+  },
+  "episode_114.hdf5": {
+    "start": 68,
+    "end": 731
+  },
+  "episode_116.hdf5": {
+    "start": 59,
+    "end": 1029
+  },
+  "episode_117.hdf5": {
+    "start": 57,
+    "end": 1018
+  },
+  "episode_118.hdf5": {
+    "start": 72,
+    "end": 965
+  },
+  "episode_119.hdf5": {
+    "start": 61,
+    "end": 1116
+  },
+  "episode_12.hdf5": {
+    "start": 59,
+    "end": 740
+  },
+  "episode_120.hdf5": {
+    "start": 71,
+    "end": 536
+  },
+  "episode_121.hdf5": {
+    "start": 55,
+    "end": 490
+  },
+  "episode_122.hdf5": {
+    "start": 48,
+    "end": 479
+  },
+  "episode_123.hdf5": {
+    "start": 51,
+    "end": 602
+  },
+  "episode_124.hdf5": {
+    "start": 52,
+    "end": 670
+  },
+  "episode_125.hdf5": {
+    "start": 58,
+    "end": 606
+  },
+  "episode_126.hdf5": {
+    "start": 95,
+    "end": 749
+  },
+  "episode_127.hdf5": {
+    "start": 53,
+    "end": 738
+  },
+  "episode_128.hdf5": {
+    "start": 62,
+    "end": 780
+  },
+  "episode_129.hdf5": {
+    "start": 58,
+    "end": 824
+  },
+  "episode_13.hdf5": {
+    "start": 59,
+    "end": 703
+  },
+  "episode_130.hdf5": {
+    "start": 61,
+    "end": 997
+  },
+  "episode_131.hdf5": {
+    "start": 66,
+    "end": 765
+  },
+  "episode_132.hdf5": {
+    "start": 57,
+    "end": 854
+  },
+  "episode_133.hdf5": {
+    "start": 56,
+    "end": 736
+  },
+  "episode_134.hdf5": {
+    "start": 58,
+    "end": 969
+  },
+  "episode_135.hdf5": {
+    "start": 72,
+    "end": 800
+  },
+  "episode_136.hdf5": {
+    "start": 61,
+    "end": 785
+  },
+  "episode_137.hdf5": {
+    "start": 63,
+    "end": 795
+  },
+  "episode_138.hdf5": {
+    "start": 57,
+    "end": 839
+  },
+  "episode_139.hdf5": {
+    "start": 48,
+    "end": 751
+  },
+  "episode_14.hdf5": {
+    "start": 54,
+    "end": 850
+  },
+  "episode_140.hdf5": {
+    "start": 46,
+    "end": 722
+  },
+  "episode_141.hdf5": {
+    "start": 52,
+    "end": 845
+  },
+  "episode_145.hdf5": {
+    "start": 51,
+    "end": 445
+  },
+  "episode_146.hdf5": {
+    "start": 49,
+    "end": 491
+  },
+  "episode_147.hdf5": {
+    "start": 42,
+    "end": 447
+  },
+  "episode_148.hdf5": {
+    "start": 46,
+    "end": 587
+  },
+  "episode_149.hdf5": {
+    "start": 51,
+    "end": 503
+  },
+  "episode_15.hdf5": {
+    "start": 59,
+    "end": 810
+  },
+  "episode_150.hdf5": {
+    "start": 59,
+    "end": 774
+  },
+  "episode_151.hdf5": {
+    "start": 44,
+    "end": 751
+  },
+  "episode_152.hdf5": {
+    "start": 48,
+    "end": 574
+  },
+  "episode_153.hdf5": {
+    "start": 49,
+    "end": 612
+  },
+  "episode_154.hdf5": {
+    "start": 52,
+    "end": 698
+  },
+  "episode_155.hdf5": {
+    "start": 54,
+    "end": 718
+  },
+  "episode_156.hdf5": {
+    "start": 49,
+    "end": 1108
+  },
+  "episode_157.hdf5": {
+    "start": 48,
+    "end": 820
+  },
+  "episode_158.hdf5": {
+    "start": 49,
+    "end": 736
+  },
+  "episode_159.hdf5": {
+    "start": 53,
+    "end": 649
+  },
+  "episode_16.hdf5": {
+    "start": 60,
+    "end": 822
+  },
+  "episode_161.hdf5": {
+    "start": 58,
+    "end": 752
+  },
+  "episode_162.hdf5": {
+    "start": 47,
+    "end": 693
+  },
+  "episode_163.hdf5": {
+    "start": 54,
+    "end": 762
+  },
+  "episode_164.hdf5": {
+    "start": 58,
+    "end": 724
+  },
+  "episode_165.hdf5": {
+    "start": 53,
+    "end": 753
+  },
+  "episode_166.hdf5": {
+    "start": 40,
+    "end": 894
+  },
+  "episode_167.hdf5": {
+    "start": 55,
+    "end": 688
+  },
+  "episode_168.hdf5": {
+    "start": 52,
+    "end": 732
+  },
+  "episode_169.hdf5": {
+    "start": 41,
+    "end": 674
+  },
+  "episode_17.hdf5": {
+    "start": 57,
+    "end": 729
+  },
+  "episode_170.hdf5": {
+    "start": 52,
+    "end": 385
+  },
+  "episode_171.hdf5": {
+    "start": 46,
+    "end": 690
+  },
+  "episode_172.hdf5": {
+    "start": 38,
+    "end": 483
+  },
+  "episode_173.hdf5": {
+    "start": 48,
+    "end": 403
+  },
+  "episode_174.hdf5": {
+    "start": 49,
+    "end": 430
+  },
+  "episode_175.hdf5": {
+    "start": 45,
+    "end": 421
+  },
+  "episode_176.hdf5": {
+    "start": 38,
+    "end": 441
+  },
+  "episode_179.hdf5": {
+    "start": 48,
+    "end": 451
+  },
+  "episode_18.hdf5": {
+    "start": 71,
+    "end": 997
+  },
+  "episode_180.hdf5": {
+    "start": 51,
+    "end": 412
+  },
+  "episode_181.hdf5": {
+    "start": 43,
+    "end": 426
+  },
+  "episode_184.hdf5": {
+    "start": 41,
+    "end": 442
+  },
+  "episode_185.hdf5": {
+    "start": 51,
+    "end": 482
+  },
+  "episode_186.hdf5": {
+    "start": 46,
+    "end": 537
+  },
+  "episode_187.hdf5": {
+    "start": 44,
+    "end": 458
+  },
+  "episode_188.hdf5": {
+    "start": 43,
+    "end": 455
+  },
+  "episode_189.hdf5": {
+    "start": 47,
+    "end": 500
+  },
+  "episode_19.hdf5": {
+    "start": 64,
+    "end": 844
+  },
+  "episode_190.hdf5": {
+    "start": 50,
+    "end": 419
+  },
+  "episode_191.hdf5": {
+    "start": 54,
+    "end": 463
+  },
+  "episode_192.hdf5": {
+    "start": 63,
+    "end": 535
+  },
+  "episode_193.hdf5": {
+    "start": 62,
+    "end": 539
+  },
+  "episode_194.hdf5": {
+    "start": 42,
+    "end": 758
+  },
+  "episode_195.hdf5": {
+    "start": 55,
+    "end": 481
+  },
+  "episode_196.hdf5": {
+    "start": 45,
+    "end": 572
+  },
+  "episode_197.hdf5": {
+    "start": 52,
+    "end": 619
+  },
+  "episode_198.hdf5": {
+    "start": 52,
+    "end": 588
+  },
+  "episode_199.hdf5": {
+    "start": 54,
+    "end": 504
+  },
+  "episode_2.hdf5": {
+    "start": 129,
+    "end": 732
+  },
+  "episode_20.hdf5": {
+    "start": 66,
+    "end": 796
+  },
+  "episode_200.hdf5": {
+    "start": 59,
+    "end": 442
+  },
+  "episode_201.hdf5": {
+    "start": 59,
+    "end": 455
+  },
+  "episode_202.hdf5": {
+    "start": 64,
+    "end": 534
+  },
+  "episode_204.hdf5": {
+    "start": 54,
+    "end": 734
+  },
+  "episode_205.hdf5": {
+    "start": 56,
+    "end": 556
+  },
+  "episode_206.hdf5": {
+    "start": 44,
+    "end": 496
+  },
+  "episode_207.hdf5": {
+    "start": 52,
+    "end": 491
+  },
+  "episode_208.hdf5": {
+    "start": 57,
+    "end": 489
+  },
+  "episode_209.hdf5": {
+    "start": 61,
+    "end": 471
+  },
+  "episode_21.hdf5": {
+    "start": 70,
+    "end": 826
+  },
+  "episode_210.hdf5": {
+    "start": 57,
+    "end": 506
+  },
+  "episode_211.hdf5": {
+    "start": 51,
+    "end": 543
+  },
+  "episode_212.hdf5": {
+    "start": 48,
+    "end": 430
+  },
+  "episode_213.hdf5": {
+    "start": 57,
+    "end": 444
+  },
+  "episode_214.hdf5": {
+    "start": 56,
+    "end": 434
+  },
+  "episode_215.hdf5": {
+    "start": 49,
+    "end": 413
+  },
+  "episode_216.hdf5": {
+    "start": 60,
+    "end": 510
+  },
+  "episode_217.hdf5": {
+    "start": 53,
+    "end": 418
+  },
+  "episode_218.hdf5": {
+    "start": 51,
+    "end": 495
+  },
+  "episode_219.hdf5": {
+    "start": 54,
+    "end": 458
+  },
+  "episode_22.hdf5": {
+    "start": 61,
+    "end": 749
+  },
+  "episode_220.hdf5": {
+    "start": 94,
+    "end": 425
+  },
+  "episode_221.hdf5": {
+    "start": 54,
+    "end": 439
+  },
+  "episode_222.hdf5": {
+    "start": 61,
+    "end": 451
+  },
+  "episode_223.hdf5": {
+    "start": 47,
+    "end": 498
+  },
+  "episode_224.hdf5": {
+    "start": 61,
+    "end": 454
+  },
+  "episode_225.hdf5": {
+    "start": 41,
+    "end": 469
+  },
+  "episode_226.hdf5": {
+    "start": 58,
+    "end": 497
+  },
+  "episode_227.hdf5": {
+    "start": 77,
+    "end": 428
+  },
+  "episode_228.hdf5": {
+    "start": 47,
+    "end": 429
+  },
+  "episode_229.hdf5": {
+    "start": 53,
+    "end": 515
+  },
+  "episode_23.hdf5": {
+    "start": 78,
+    "end": 778
+  },
+  "episode_230.hdf5": {
+    "start": 46,
+    "end": 491
+  },
+  "episode_231.hdf5": {
+    "start": 45,
+    "end": 439
+  },
+  "episode_232.hdf5": {
+    "start": 54,
+    "end": 437
+  },
+  "episode_233.hdf5": {
+    "start": 52,
+    "end": 500
+  },
+  "episode_234.hdf5": {
+    "start": 60,
+    "end": 442
+  },
+  "episode_235.hdf5": {
+    "start": 55,
+    "end": 442
+  },
+  "episode_236.hdf5": {
+    "start": 53,
+    "end": 456
+  },
+  "episode_237.hdf5": {
+    "start": 71,
+    "end": 422
+  },
+  "episode_238.hdf5": {
+    "start": 48,
+    "end": 460
+  },
+  "episode_239.hdf5": {
+    "start": 52,
+    "end": 405
+  },
+  "episode_24.hdf5": {
+    "start": 59,
+    "end": 815
+  },
+  "episode_240.hdf5": {
+    "start": 60,
+    "end": 454
+  },
+  "episode_241.hdf5": {
+    "start": 53,
+    "end": 469
+  },
+  "episode_242.hdf5": {
+    "start": 63,
+    "end": 559
+  },
+  "episode_243.hdf5": {
+    "start": 59,
+    "end": 499
+  },
+  "episode_245.hdf5": {
+    "start": 55,
+    "end": 439
+  },
+  "episode_246.hdf5": {
+    "start": 60,
+    "end": 489
+  },
+  "episode_247.hdf5": {
+    "start": 48,
+    "end": 492
+  },
+  "episode_248.hdf5": {
+    "start": 59,
+    "end": 455
+  },
+  "episode_249.hdf5": {
+    "start": 53,
+    "end": 514
+  },
+  "episode_25.hdf5": {
+    "start": 70,
+    "end": 855
+  },
+  "episode_250.hdf5": {
+    "start": 55,
+    "end": 450
+  },
+  "episode_251.hdf5": {
+    "start": 59,
+    "end": 506
+  },
+  "episode_252.hdf5": {
+    "start": 57,
+    "end": 366
+  },
+  "episode_253.hdf5": {
+    "start": 56,
+    "end": 437
+  },
+  "episode_254.hdf5": {
+    "start": 51,
+    "end": 400
+  },
+  "episode_255.hdf5": {
+    "start": 72,
+    "end": 451
+  },
+  "episode_256.hdf5": {
+    "start": 59,
+    "end": 516
+  },
+  "episode_257.hdf5": {
+    "start": 62,
+    "end": 455
+  },
+  "episode_258.hdf5": {
+    "start": 57,
+    "end": 441
+  },
+  "episode_259.hdf5": {
+    "start": 53,
+    "end": 425
+  },
+  "episode_26.hdf5": {
+    "start": 77,
+    "end": 566
+  },
+  "episode_260.hdf5": {
+    "start": 57,
+    "end": 444
+  },
+  "episode_261.hdf5": {
+    "start": 51,
+    "end": 403
+  },
+  "episode_262.hdf5": {
+    "start": 53,
+    "end": 384
+  },
+  "episode_263.hdf5": {
+    "start": 45,
+    "end": 446
+  },
+  "episode_264.hdf5": {
+    "start": 54,
+    "end": 452
+  },
+  "episode_265.hdf5": {
+    "start": 53,
+    "end": 376
+  },
+  "episode_266.hdf5": {
+    "start": 52,
+    "end": 396
+  },
+  "episode_267.hdf5": {
+    "start": 43,
+    "end": 459
+  },
+  "episode_268.hdf5": {
+    "start": 47,
+    "end": 427
+  },
+  "episode_269.hdf5": {
+    "start": 54,
+    "end": 456
+  },
+  "episode_27.hdf5": {
+    "start": 62,
+    "end": 748
+  },
+  "episode_270.hdf5": {
+    "start": 51,
+    "end": 422
+  },
+  "episode_271.hdf5": {
+    "start": 54,
+    "end": 429
+  },
+  "episode_272.hdf5": {
+    "start": 55,
+    "end": 416
+  },
+  "episode_273.hdf5": {
+    "start": 59,
+    "end": 396
+  },
+  "episode_274.hdf5": {
+    "start": 190,
+    "end": 623
+  },
+  "episode_275.hdf5": {
+    "start": 57,
+    "end": 469
+  },
+  "episode_276.hdf5": {
+    "start": 50,
+    "end": 446
+  },
+  "episode_277.hdf5": {
+    "start": 48,
+    "end": 386
+  },
+  "episode_278.hdf5": {
+    "start": 45,
+    "end": 432
+  },
+  "episode_279.hdf5": {
+    "start": 67,
+    "end": 410
+  },
+  "episode_28.hdf5": {
+    "start": 68,
+    "end": 881
+  },
+  "episode_280.hdf5": {
+    "start": 52,
+    "end": 456
+  },
+  "episode_281.hdf5": {
+    "start": 53,
+    "end": 483
+  },
+  "episode_282.hdf5": {
+    "start": 58,
+    "end": 425
+  },
+  "episode_283.hdf5": {
+    "start": 53,
+    "end": 556
+  },
+  "episode_29.hdf5": {
+    "start": 69,
+    "end": 838
+  },
+  "episode_3.hdf5": {
+    "start": 65,
+    "end": 858
+  },
+  "episode_30.hdf5": {
+    "start": 66,
+    "end": 863
+  },
+  "episode_31.hdf5": {
+    "start": 72,
+    "end": 864
+  },
+  "episode_318.hdf5": {
+    "start": 56,
+    "end": 456
+  },
+  "episode_319.hdf5": {
+    "start": 61,
+    "end": 495
+  },
+  "episode_32.hdf5": {
+    "start": 63,
+    "end": 409
+  },
+  "episode_320.hdf5": {
+    "start": 50,
+    "end": 397
+  },
+  "episode_321.hdf5": {
+    "start": 43,
+    "end": 444
+  },
+  "episode_33.hdf5": {
+    "start": 63,
+    "end": 838
+  },
+  "episode_34.hdf5": {
+    "start": 66,
+    "end": 822
+  },
+  "episode_35.hdf5": {
+    "start": 63,
+    "end": 815
+  },
+  "episode_36.hdf5": {
+    "start": 82,
+    "end": 665
+  },
+  "episode_37.hdf5": {
+    "start": 77,
+    "end": 1017
+  },
+  "episode_38.hdf5": {
+    "start": 64,
+    "end": 962
+  },
+  "episode_39.hdf5": {
+    "start": 65,
+    "end": 992
+  },
+  "episode_4.hdf5": {
+    "start": 58,
+    "end": 694
+  },
+  "episode_40.hdf5": {
+    "start": 64,
+    "end": 800
+  },
+  "episode_41.hdf5": {
+    "start": 60,
+    "end": 973
+  },
+  "episode_42.hdf5": {
+    "start": 63,
+    "end": 1021
+  },
+  "episode_43.hdf5": {
+    "start": 78,
+    "end": 1047
+  },
+  "episode_44.hdf5": {
+    "start": 66,
+    "end": 840
+  },
+  "episode_45.hdf5": {
+    "start": 62,
+    "end": 908
+  },
+  "episode_46.hdf5": {
+    "start": 66,
+    "end": 986
+  },
+  "episode_47.hdf5": {
+    "start": 65,
+    "end": 1008
+  },
+  "episode_48.hdf5": {
+    "start": 89,
+    "end": 719
+  },
+  "episode_49.hdf5": {
+    "start": 66,
+    "end": 660
+  },
+  "episode_5.hdf5": {
+    "start": 55,
+    "end": 703
+  },
+  "episode_50.hdf5": {
+    "start": 58,
+    "end": 658
+  },
+  "episode_51.hdf5": {
+    "start": 62,
+    "end": 642
+  },
+  "episode_52.hdf5": {
+    "start": 64,
+    "end": 661
+  },
+  "episode_53.hdf5": {
+    "start": 60,
+    "end": 688
+  },
+  "episode_54.hdf5": {
+    "start": 68,
+    "end": 804
+  },
+  "episode_55.hdf5": {
+    "start": 70,
+    "end": 907
+  },
+  "episode_56.hdf5": {
+    "start": 65,
+    "end": 776
+  },
+  "episode_57.hdf5": {
+    "start": 64,
+    "end": 922
+  },
+  "episode_58.hdf5": {
+    "start": 77,
+    "end": 878
+  },
+  "episode_59.hdf5": {
+    "start": 67,
+    "end": 776
+  },
+  "episode_6.hdf5": {
+    "start": 58,
+    "end": 784
+  },
+  "episode_60.hdf5": {
+    "start": 65,
+    "end": 935
+  },
+  "episode_61.hdf5": {
+    "start": 63,
+    "end": 900
+  },
+  "episode_62.hdf5": {
+    "start": 67,
+    "end": 991
+  },
+  "episode_63.hdf5": {
+    "start": 70,
+    "end": 1127
+  },
+  "episode_64.hdf5": {
+    "start": 77,
+    "end": 1061
+  },
+  "episode_65.hdf5": {
+    "start": 75,
+    "end": 924
+  },
+  "episode_66.hdf5": {
+    "start": 70,
+    "end": 699
+  },
+  "episode_67.hdf5": {
+    "start": 51,
+    "end": 554
+  },
+  "episode_68.hdf5": {
+    "start": 64,
+    "end": 807
+  },
+  "episode_69.hdf5": {
+    "start": 67,
+    "end": 628
+  },
+  "episode_7.hdf5": {
+    "start": 65,
+    "end": 755
+  },
+  "episode_70.hdf5": {
+    "start": 65,
+    "end": 588
+  },
+  "episode_71.hdf5": {
+    "start": 63,
+    "end": 762
+  },
+  "episode_72.hdf5": {
+    "start": 77,
+    "end": 850
+  },
+  "episode_73.hdf5": {
+    "start": 65,
+    "end": 862
+  },
+  "episode_74.hdf5": {
+    "start": 69,
+    "end": 816
+  },
+  "episode_75.hdf5": {
+    "start": 82,
+    "end": 1103
+  },
+  "episode_76.hdf5": {
+    "start": 77,
+    "end": 639
+  },
+  "episode_77.hdf5": {
+    "start": 75,
+    "end": 711
+  },
+  "episode_78.hdf5": {
+    "start": 81,
+    "end": 650
+  },
+  "episode_79.hdf5": {
+    "start": 63,
+    "end": 600
+  },
+  "episode_8.hdf5": {
+    "start": 61,
+    "end": 818
+  },
+  "episode_80.hdf5": {
+    "start": 67,
+    "end": 694
+  },
+  "episode_81.hdf5": {
+    "start": 62,
+    "end": 805
+  },
+  "episode_82.hdf5": {
+    "start": 88,
+    "end": 724
+  },
+  "episode_83.hdf5": {
+    "start": 72,
+    "end": 888
+  },
+  "episode_84.hdf5": {
+    "start": 74,
+    "end": 960
+  },
+  "episode_85.hdf5": {
+    "start": 68,
+    "end": 905
+  },
+  "episode_86.hdf5": {
+    "start": 76,
+    "end": 840
+  },
+  "episode_87.hdf5": {
+    "start": 68,
+    "end": 1004
+  },
+  "episode_88.hdf5": {
+    "start": 74,
+    "end": 955
+  },
+  "episode_89.hdf5": {
+    "start": 88,
+    "end": 978
+  },
+  "episode_9.hdf5": {
+    "start": 65,
+    "end": 761
+  },
+  "episode_90.hdf5": {
+    "start": 84,
+    "end": 963
+  },
+  "episode_91.hdf5": {
+    "start": 76,
+    "end": 915
+  },
+  "episode_92.hdf5": {
+    "start": 84,
+    "end": 1139
+  },
+  "episode_93.hdf5": {
+    "start": 78,
+    "end": 914
+  },
+  "episode_94.hdf5": {
+    "start": 80,
+    "end": 1246
+  },
+  "episode_95.hdf5": {
+    "start": 67,
+    "end": 905
+  },
+  "episode_96.hdf5": {
+    "start": 63,
+    "end": 858
+  },
+  "episode_97.hdf5": {
+    "start": 67,
+    "end": 867
+  },
+  "episode_98.hdf5": {
+    "start": 75,
+    "end": 960
+  },
+  "episode_99.hdf5": {
+    "start": 66,
+    "end": 951
+  }
+}

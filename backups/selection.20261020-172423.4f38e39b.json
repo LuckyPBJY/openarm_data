@@ -1,0 +1,38 @@
+{
+  "episode_0.hdf5": {
+    "start": 28,
+    "end": 318
+  },
+  "episode_1.hdf5": {
+    "start": 15,
+    "end": 326
+  },
+  "episode_10.hdf5": {
+    "start": 18,
+    "end": 300
+  },
+  "episode_11.hdf5": {
+    "start": 19,
+    "end": 296
+  },
+  "episode_12.hdf5": {
+    "start": 22,
+    "end": 305
+  },
+  "episode_13.hdf5": {
+    "start": 21,
+    "end": 304
+  },
+  "episode_14.hdf5": {
+    "start": 19,
+    "end": 330
+  },
+  "episode_15.hdf5": {
+    "start": 19,
+    "end": 315
+  },
+  "episode_16.hdf5": {
+    "start": 20,
+    "end": 413
+  }
+}

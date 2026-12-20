@@ -1,0 +1,223 @@
+{
+  "emptied_at": "2026-10-02 02:13:20",
+  "dir": "/media/fsh/Hao Zhao 赵豪/openarm_vla/datasets/.trash",
+  "count": 43,
+  "bytes": 1860414064,
+  "files": [
+    {
+      "file": "episode_142.hdf5",
+      "bytes": 294236146,
+      "mtime": "2026-09-29 06:16:54"
+    },
+    {
+      "file": "episode_143.hdf5",
+      "bytes": 192183940,
+      "mtime": "2026-09-29 06:17:53"
+    },
+    {
+      "file": "episode_144.hdf5",
+      "bytes": 81791483,
+      "mtime": "2026-09-29 06:20:38"
+    },
+    {
+      "file": "episode_160.hdf5",
+      "bytes": 139223887,
+      "mtime": "2026-09-29 08:48:33"
+    },
+    {
+      "file": "episode_177.hdf5",
+      "bytes": 180941298,
+      "mtime": "2026-09-29 09:45:24"
+    },
+    {
+      "file": "episode_178.hdf5",
+      "bytes": 216893307,
+      "mtime": "2026-09-29 09:45:56"
+    },
+    {
+      "file": "episode_182.hdf5",
+      "bytes": 355275774,
+      "mtime": "2026-09-29 09:48:15"
+    },
+    {
+      "file": "episode_183.hdf5",
+      "bytes": 98532125,
+      "mtime": "2026-09-29 09:48:43"
+    },
+    {
+      "file": "episode_244.hdf5",
+      "bytes": 281960041,
+      "mtime": "2026-09-29 10:28:12"
+    },
+    {
+      "file": "episode_284.hdf5",
+      "bytes": 5719619,
+      "mtime": "2026-09-29 10:49:15"
+    },
+    {
+      "file": "episode_285.hdf5",
+      "bytes": 403388,
+      "mtime": "2026-09-29 10:49:15"
+    },
+    {
+      "file": "episode_286.hdf5",
+      "bytes": 402770,
+      "mtime": "2026-09-29 10:49:15"
+    },
+    {
+      "file": "episode_287.hdf5",
+      "bytes": 402477,
+      "mtime": "2026-09-29 10:49:15"
+    },
+    {
+      "file": "episode_288.hdf5",
+      "bytes": 402729,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_289.hdf5",
+      "bytes": 403014,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_290.hdf5",
+      "bytes": 402886,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_291.hdf5",
+      "bytes": 402918,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_292.hdf5",
+      "bytes": 402781,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_293.hdf5",
+      "bytes": 402629,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_294.hdf5",
+      "bytes": 402956,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_295.hdf5",
+      "bytes": 402844,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_296.hdf5",
+      "bytes": 402670,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_297.hdf5",
+      "bytes": 402599,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_298.hdf5",
+      "bytes": 402059,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_299.hdf5",
+      "bytes": 402450,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_300.hdf5",
+      "bytes": 401795,
+      "mtime": "2026-09-29 10:49:16"
+    },
+    {
+      "file": "episode_301.hdf5",
+      "bytes": 401896,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_302.hdf5",
+      "bytes": 401931,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_303.hdf5",
+      "bytes": 402024,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_304.hdf5",
+      "bytes": 401955,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_305.hdf5",
+      "bytes": 401924,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_306.hdf5",
+      "bytes": 402046,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_307.hdf5",
+      "bytes": 402225,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_308.hdf5",
+      "bytes": 402054,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_309.hdf5",
+      "bytes": 402804,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_310.hdf5",
+      "bytes": 779282,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_311.hdf5",
+      "bytes": 402358,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_312.hdf5",
+      "bytes": 401804,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_313.hdf5",
+      "bytes": 402479,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_314.hdf5",
+      "bytes": 402608,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_315.hdf5",
+      "bytes": 402428,
+      "mtime": "2026-09-29 10:49:17"
+    },
+    {
+      "file": "episode_316.hdf5",
+      "bytes": 401514,
+      "mtime": "2026-09-29 10:49:18"
+    },
+    {
+      "file": "episode_317.hdf5",
+      "bytes": 402147,
+      "mtime": "2026-09-29 10:49:18"
+    }
+  ]
+}

@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>OpenArm 数据裁剪标注</title>
+<style>
+  :root{
+    --bg:#14161a; --panel:#1c1f26; --panel2:#232733; --line:#2e3442;
+    --fg:#e6e9ef; --dim:#8b93a5; --accent:#4da3ff; --ok:#3ddc84;
+    --warn:#ffb020; --bad:#ff5c5c;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--fg);
+       font:13px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC",sans-serif;
+       display:flex;overflow:hidden}
+  #side{width:290px;flex:0 0 290px;background:var(--panel);border-right:1px solid var(--line);
+        display:flex;flex-direction:column;min-height:0}
+  #side h1{font-size:13px;margin:0;padding:12px 14px;border-bottom:1px solid var(--line);
+           font-weight:600;letter-spacing:.3px}
+  #side .sub{padding:6px 14px;color:var(--dim);font-size:11px;border-bottom:1px solid var(--line)}
+  #search{width:100%;background:var(--panel2);border:0;border-bottom:1px solid var(--line);
+          color:var(--fg);padding:9px 14px;outline:none;font-size:12px}
+  #list{overflow:auto;flex:1;min-height:0}
+  .ep{padding:7px 14px;border-bottom:1px solid #23262e;cursor:pointer;
+      display:flex;justify-content:space-between;gap:8px;align-items:center}
+  .ep:hover{background:var(--panel2)}
+  .ep.active{background:#243147;border-left:3px solid var(--accent);padding-left:11px}
+  .ep .nm{font-size:12px}
+  .ep .mt{color:var(--dim);font-size:11px}
+  .badge{font-size:10px;padding:1px 6px;border-radius:9px;border:1px solid var(--line);
+         color:var(--dim);white-space:nowrap}
+  .badge.done{color:#0d1117;background:var(--ok);border-color:var(--ok);font-weight:600}
+  .badge.part{color:#0d1117;background:var(--warn);border-color:var(--warn);font-weight:600}
+  .badge.err{color:#fff;background:var(--bad);border-color:var(--bad)}
+  .mix{display:flex;gap:6px;margin-top:2px;font-size:10px;color:var(--dim)}
+  .mix span{display:inline-flex;align-items:center;gap:3px}
+  .mix i{width:7px;height:7px;border-radius:2px;display:inline-block}
+  #main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+  #top{padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);
+       display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  #fname{font-weight:600}
+  .kv{color:var(--dim)}
+  .kv b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+  #stage{flex:1;min-height:0;display:flex;gap:8px;padding:10px 14px 4px}
+  .cam{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .cam.head{flex:1.6}
+  .cam.side{flex:1}
+  .cam .lbl{color:var(--dim);font-size:11px;padding-bottom:3px}
+  .cam img{width:100%;height:100%;object-fit:contain;background:#000;
+           border:1px solid var(--line);border-radius:4px}
+  #strip{padding:6px 14px;display:flex;gap:3px;overflow-x:auto;border-top:1px solid var(--line)}
+  #strip img{height:52px;border-radius:3px;cursor:pointer;opacity:.62;
+             border:1px solid transparent;flex:0 0 auto}
+  #strip img:hover{opacity:1}
+  #strip img.sel{opacity:1;border-color:var(--accent)}
+  #curves{height:74px;padding:0 14px}
+  #zoomwrap{display:flex;gap:10px;padding:2px 14px 0;height:112px}
+  .zbox{flex:1;min-width:0;display:flex;flex-direction:column}
+  .zlbl{font-size:11px;color:var(--dim);padding:2px 0 3px;display:flex;gap:8px;align-items:center}
+  .zlbl b{color:var(--fg);font-variant-numeric:tabular-nums}
+  .zlbl .mini{font-size:10px;padding:1px 7px;border-radius:4px;margin-left:auto}
+  .zbox canvas{flex:1;width:100%;height:100%;display:block;background:var(--panel);
+               border:1px solid var(--line);border-radius:4px;cursor:crosshair;touch-action:none}
+  #curve{width:100%;height:100%;display:block}
+  #timeline{padding:6px 20px 4px}
+  #track{position:relative;height:22px;background:var(--panel2);border:1px solid var(--line);
+         border-radius:4px;cursor:crosshair;user-select:none;touch-action:none}
+  #region{position:absolute;top:0;bottom:0;background:rgba(77,163,255,.30);
+          border-left:1px solid var(--accent);border-right:1px solid var(--accent)}
+  .hnd{position:absolute;top:-3px;bottom:-3px;width:9px;margin-left:-5px;border-radius:3px;
+       cursor:ew-resize;z-index:3}
+  #hStart,#hEnd{background:var(--accent)}
+  #play{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff;margin-left:-1px;
+        z-index:4;pointer-events:none;box-shadow:0 0 4px #000}
+  #ticks{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;
+         margin-top:3px;font-variant-numeric:tabular-nums}
+  #srcbar{position:relative;height:9px;margin-top:4px;border-radius:3px;overflow:hidden;
+          background:var(--panel2);border:1px solid var(--line);display:none}
+  #srcbar .seg{position:absolute;top:0;bottom:0}
+  #srcbar .seg:hover{filter:brightness(1.25)}
+  #srclegend{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;font-size:11px;color:var(--dim)}
+  #srclegend .chip{display:inline-flex;align-items:center;gap:4px}
+  #srclegend .chip i{width:9px;height:9px;border-radius:2px;display:inline-block}
+  #ctl{padding:6px 14px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  button{background:var(--panel2);color:var(--fg);border:1px solid var(--line);
+         border-radius:5px;padding:6px 11px;cursor:pointer;font-size:12px}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#08121f;font-weight:600}
+  button.ghost{background:transparent}
+  button.danger{background:transparent;border-color:#5a2a2a;color:#ff9a9a}
+  button.danger:hover{border-color:var(--bad);background:rgba(255,92,92,.13)}
+  input[type=number]{background:var(--panel2);border:1px solid var(--line);color:var(--fg);
+                     border-radius:5px;padding:5px 7px;width:78px;
+                     font-variant-numeric:tabular-nums;font-size:12px}
+  label.f{color:var(--dim);font-size:12px;display:flex;align-items:center;gap:5px}
+  #saved{margin-left:auto;font-size:11px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="side">
+  <h1>OpenArm 数据裁剪标注</h1>
+  <div class="sub" id="progress">加载中…</div>
+  <div class="sub" id="trash"></div>
+  <input id="search" placeholder="筛选文件名…">
+  <div id="list"></div>
+</div>
+<div id="main">
+  <div id="top">
+    <span id="fname">—</span>
+    <span class="kv">帧 <b id="fidx">0</b> / <b id="ftot">0</b></span>
+    <span class="kv">已用 <b id="fused">0.00</b>s</span>
+    <span class="kv">剩余 <b id="frem">0.00</b>s</span>
+    <span class="kv">距选区终点 <b id="fselrem">0.00</b>s</span>
+    <span class="kv">裁剪 <b id="fsel">—</b></span>
+    <span class="kv">来源 <b id="fsrc">—</b></span>
+    <span class="kv" id="ftask"></span>
+    <span class="kv" id="fsucc"></span>
+    <span class="kv" id="fhint"></span>
+  </div>
+  <div id="stage"></div>
+  <div id="curves"><canvas id="curve"></canvas></div>
+  <div id="zoomwrap">
+    <div class="zbox">
+      <div class="zlbl">开头放大 · 窗口
+        <select id="zwin" style="background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:4px;font-size:10px">
+          <option value="100">100 帧</option>
+          <option value="200" selected>200 帧</option>
+          <option value="400">400 帧</option>
+          <option value="800">800 帧</option>
+        </select>
+        <span id="zHeadInfo"></span>
+        <button class="mini" id="bAutoStart">定位起点</button>
+      </div>
+      <canvas id="zoomHead"></canvas>
+    </div>
+    <div class="zbox">
+      <div class="zlbl">结尾放大
+        <span id="zTailInfo"></span>
+        <button class="mini" id="bAutoEnd">定位终点</button>
+      </div>
+      <canvas id="zoomTail"></canvas>
+    </div>
+  </div>
+  <div id="strip"></div>
+  <div id="timeline">
+    <div id="track">
+      <div id="region"></div>
+      <div class="hnd" id="hStart"></div>
+      <div class="hnd" id="hEnd"></div>
+      <div id="play"></div>
+    </div>
+    <div id="ticks"><span>0</span><span id="tmid"></span><span id="tend"></span></div>
+    <div id="srcbar"></div>
+    <div id="srclegend"></div>
+  </div>
+  <div id="ctl">
+    <button id="bPlay" class="primary">播放</button>
+    <button id="bPrev30" class="ghost">-30</button>
+    <button id="bPrev" class="ghost">-1</button>
+    <button id="bNext" class="ghost">+1</button>
+    <button id="bNext30" class="ghost">+30</button>
+    <label class="f">起点 <input type="number" id="iStart"></label>
+    <label class="f">终点 <input type="number" id="iEnd"></label>
+    <button id="bSetStart">[ 设起点</button>
+    <button id="bSetEnd">] 设终点</button>
+    <button id="bAll">整段保留</button>
+    <button id="bClear" class="ghost">清除</button>
+    <button id="bSave" class="primary">保存并下一个 (s)</button>
+    <button id="bDel" class="danger">删除此文件</button>
+    <span id="saved"></span>
+  </div>
+</div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+let cams = [];
+let camEls = {};
+let episodes = [], selection = {}, cur = null, frame = 0;
+let start = 0, end = 0, playing = false, speed = 1;
+let meta = null, metaTs = [];
+const imgCache = new Map();
+const stripEls = [];
+let saveTimer = null, stripToken = 0;
+let trashInfo = null;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (n, d) => Number(n).toFixed(d === undefined ? 1 : d);
+const prettyName = n => String(n).replace(/^episode_/, "").replace(/^ep_/, "").replace(/\.(hdf5|h5)$/, "");
+
+const SRC_COLORS = {0: "#4da3ff", 1: "#3ddc84", 2: "#8b93a5", 3: "#ffb020", 4: "#c77dff"};
+const srcColor = v => SRC_COLORS[v] || "#c77dff";
+let srcLabels = {};
+const srcName = v => srcLabels[String(v)] ||
+  (meta && meta.source_labels && meta.source_labels[String(v)]) || ("source " + v);
+const sourceAt = i => {
+  const segs = (meta && meta.source_segments) || [];
+  for (const [a, b, v] of segs) if (i >= a && i < b) return v;
+  return null;
+};
+
+function buildSourceBar(){
+  const bar = $("srcbar"), leg = $("srclegend");
+  bar.innerHTML = ""; leg.innerHTML = "";
+  const segs = (meta && meta.source_segments) || [];
+  if (!cur || !segs.length){ bar.style.display = "none"; return; }
+  bar.style.display = "block";
+  const n = cur.frames;
+  for (const [a, b, v] of segs){
+    const d = document.createElement("div");
+    d.className = "seg";
+    d.style.left = (a / n * 100) + "%";
+    d.style.width = Math.max(0.12, (b - a) / n * 100) + "%";
+    d.style.background = srcColor(v);
+    d.title = srcName(v) + "  [" + a + "–" + (b - 1) + "]  " + (b - a) + " 帧";
+    bar.appendChild(d);
+  }
+  const seen = [...new Set(segs.map(s => s[2]))].sort((x, y) => x - y);
+  for (const v of seen){
+    const frames = segs.filter(s => s[2] === v).reduce((acc, s) => acc + (s[1] - s[0]), 0);
+    const c = document.createElement("span");
+    c.className = "chip";
+    c.innerHTML = '<i style="background:' + srcColor(v) + '"></i>' +
+                  esc(v + " · " + srcName(v)) + " · " + (frames / n * 100).toFixed(0) + "%";
+    leg.appendChild(c);
+  }
+}
+
+function updateSourceBadge(){
+  const el = $("fsrc");
+  if (!cur || !meta || !(meta.source_segments || []).length){
+    el.textContent = "—"; el.style.color = ""; return;
+  }
+  const v = sourceAt(frame);
+  if (v === null){ el.textContent = "—"; el.style.color = ""; return; }
+  el.textContent = v + " · " + srcName(v);
+  el.style.color = srcColor(v);
+}
+
+function buildCameras(list){
+  cams = (list || []).slice();
+  camEls = {};
+  const stage = $("stage");
+  stage.innerHTML = "";
+  cams.forEach((cam, k) => {
+    const box = document.createElement("div");
+    box.className = "cam " + (k === 0 ? "head" : "side");
+    const lbl = document.createElement("div");
+    lbl.className = "lbl";
+    lbl.textContent = cam;
+    const im = document.createElement("img");
+    box.appendChild(lbl);
+    box.appendChild(im);
+    stage.appendChild(box);
+    camEls[cam] = im;
+  });
+}
+
+async function boot(){
+  const r = await (await fetch("/api/episodes")).json();
+  episodes = r.episodes; selection = r.selection || {};
+  trashInfo = r.trash || null;
+  renderList();
+  updateTrash();
+  const first = episodes.find(e => !e.error && !selection[e.name]) || episodes[0];
+  if (first) openEpisode(first.name);
+}
+
+function renderList(){
+  const q = $("search").value.trim().toLowerCase();
+  const list = $("list");
+  list.innerHTML = "";
+  let done = 0;
+  for (const ep of episodes){
+    const sel = selection[ep.name];
+    if (sel) done++;
+    if (q && !ep.name.toLowerCase().includes(q)) continue;
+    const d = document.createElement("div");
+    d.className = "ep" + (cur && cur.name === ep.name ? " active" : "");
+    d.dataset.name = ep.name;
+    let badge = '<span class="badge">未标注</span>';
+    if (ep.error){
+      badge = '<span class="badge err">读取失败</span>';
+    } else if (sel){
+      const full = sel.start === 0 && sel.end === ep.frames - 1;
+      badge = '<span class="badge ' + (full ? "done" : "part") + '">' + sel.start + "-" + sel.end + '</span>';
+    }
+    let mk = "";
+    if (ep.success === 1) mk = '<span style="color:var(--ok)">✓ </span>';
+    else if (ep.success === 0) mk = '<span style="color:var(--bad)">✗ </span>';
+    const sub = ep.error ? "—" : mk + ep.frames + " 帧 · " + fmt(ep.duration) + "s";
+    let mix = "";
+    if (ep.source_mix){
+      const parts = Object.keys(ep.source_mix).sort((a,b)=>+a-+b).map(k => {
+        const v = +k, pct = Math.round(ep.source_mix[k] * 100);
+        if (pct < 1) return "";
+        return '<span title="' + esc(k + " " + srcName(v)) + '"><i style="background:' +
+               srcColor(v) + '"></i>' + v + " " + pct + "%</span>";
+      }).filter(Boolean).join("");
+      if (parts) mix = '<div class="mix">' + parts + '</div>';
+    }
+    d.innerHTML = '<div><div class="nm">' + esc(prettyName(ep.name)) +
+      '</div><div class="mt">' + sub + '</div>' + mix + '</div>' + badge;
+    d.onclick = () => openEpisode(ep.name);
+    list.appendChild(d);
+  }
+  $("progress").textContent = "已标注 " + done + " / " + episodes.length + " · 点击左侧选择文件";
+}
+
+function updateTrash(){
+  const el = $("trash");
+  if (!trashInfo || !trashInfo.count){ el.textContent = ""; return; }
+  const mb = (trashInfo.bytes / 1048576).toFixed(0);
+  el.textContent = "已删除 " + trashInfo.count + " 个文件 · " + mb + " MB（在 .trash 里，可恢复）";
+}
+
+async function openEpisode(name){
+  if (playing) togglePlay();
+  const ep = episodes.find(e => e.name === name);
+  if (!ep || ep.error) return;
+  cur = ep;
+  meta = await (await fetch("/api/meta?file=" + encodeURIComponent(name))).json();
+  metaTs = meta.timestamps || [];
+  if (meta.source_labels) Object.assign(srcLabels, meta.source_labels);
+  const sel = selection[name];
+  start = sel ? sel.start : 0;
+  end = sel ? sel.end : ep.frames - 1;
+  frame = Math.min(start, ep.frames - 1);
+  $("fname").textContent = name;
+  $("ftot").textContent = ep.frames;
+  $("tend").textContent = ep.frames - 1;
+  $("tmid").textContent = Math.floor((ep.frames - 1) / 2);
+  $("fhint").innerHTML = '<b>空格</b>播放 · <b>左右</b>逐帧 · <b>[ ]</b>设起终点 · <b>, .</b>上下个';
+  buildCameras((meta.cameras && meta.cameras.length) ? meta.cameras : (ep.cameras || []));
+  buildSourceBar();
+  const at = meta.attrs || {};
+  $("ftask").textContent = at.task_text ? ("任务：" + at.task_text) : "";
+  $("fsucc").textContent = ("success" in at) ? (at.success ? "✅ 成功" : "❌ 失败") : "";
+  $("ftask").style.color = "";
+  $("fsucc").style.color = ("success" in at && !at.success) ? "var(--bad)" : (at.success ? "var(--ok)" : "");
+  buildStrip();
+  syncInputs();
+  renderList();
+  setFrame(frame);
+}
+
+function buildStrip(){
+  const strip = $("strip");
+  strip.innerHTML = ""; stripEls.length = 0;
+  const token = ++stripToken;
+  const n = cur.frames, count = Math.min(60, n);
+  const stripCam = cams[0] || "head";
+  for (let k = 0; k < count; k++){
+    const i = Math.floor(k * (n - 1) / Math.max(count - 1, 1));
+    const im = document.createElement("img");
+    im.src = "/api/thumb?file=" + encodeURIComponent(cur.name) + "&cam=" + encodeURIComponent(stripCam) + "&i=" + i + "&w=140";
+    im.dataset.i = i;
+    im.onclick = () => setFrame(i);
+    if (token !== stripToken) return;
+    strip.appendChild(im); stripEls.push(im);
+  }
+}
+
+function preload(i){
+  for (const cam of cams){
+    const url = "/api/frame?file=" + encodeURIComponent(cur.name) + "&cam=" + encodeURIComponent(cam) + "&i=" + i;
+    if (!imgCache.has(url)){
+      const im = new Image();
+      im.src = url;
+      imgCache.set(url, im);
+      if (imgCache.size > 400) imgCache.delete(imgCache.keys().next().value);
+    }
+  }
+}
+
+function setFrame(i){
+  if (!cur) return;
+  frame = Math.max(0, Math.min(i, cur.frames - 1));
+  for (const cam of cams){
+    const el = camEls[cam];
+    if (el) el.src = "/api/frame?file=" + encodeURIComponent(cur.name) +
+      "&cam=" + encodeURIComponent(cam) + "&i=" + frame;
+  }
+  for (let k = 1; k <= 4; k++) preload(Math.min(frame + k, cur.frames - 1));
+  $("fidx").textContent = frame;
+  const tNow = tExact(frame), tEnd = tExact(cur.frames - 1);
+  $("fused").textContent = tNow.toFixed(2);
+  $("frem").textContent = Math.max(0, tEnd - tNow).toFixed(2);
+  $("fselrem").textContent = Math.max(0, tExact(end) - tNow).toFixed(2);
+  $("fsel").textContent = start + " – " + end + "  (" + (end - start + 1) + " 帧)";
+  updateSourceBadge();
+  updateStripSel();
+  drawTimeline(); drawCurves(); drawZoom();
+}
+
+function tOf(i){
+  if (!metaTs.length) return 0;
+  const s = meta.sample_step || 1;
+  const k = Math.min(Math.floor(i / s), metaTs.length - 1);
+  return metaTs[k];
+}
+
+function tExact(i){
+  const all = meta && meta.timestamps_all;
+  if (all && all.length) return all[Math.max(0, Math.min(i, all.length - 1))];
+  return tOf(i);
+}
+
+function updateStripSel(){
+  for (const im of stripEls){
+    const i = +im.dataset.i;
+    im.classList.toggle("sel", Math.abs(i - frame) < Math.max(1, cur.frames / 60 / 2));
+  }
+}
+
+function syncInputs(){
+  const a = $("iStart"), b = $("iEnd");
+  a.max = cur.frames - 1; b.max = cur.frames - 1;
+  a.value = start; b.value = end;
+}
+
+function commit(){
+  selection[cur.name] = {start: start, end: end};
+  renderList();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { const p = {}; p[cur.name] = {start: start, end: end}; post(p); }, 500);
+  $("saved").textContent = "…";
+}
+
+async function post(payload){
+  try{
+    const r = await (await fetch("/api/selection", {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)})).json();
+    if (r.selection){ selection = r.selection; renderList(); }
+    $("saved").textContent = "已保存 " + new Date().toLocaleTimeString();
+  }catch(e){
+    $("saved").textContent = "保存失败: " + e.message;
+  }
+}
+
+function setStart(v){ start = Math.max(0, Math.min(v, end)); syncInputs(); commit(); setFrame(start); }
+function setEnd(v){ end = Math.max(start, Math.min(v, cur.frames - 1)); syncInputs(); commit(); setFrame(end); }
+/* ---------- timeline ---------- */
+const track = $("track");
+let drag = null;
+const frac = f => (cur.frames <= 1 ? 0 : f / (cur.frames - 1));
+const posToFrame = e => {
+  const r = track.getBoundingClientRect();
+  const f = (e.clientX - r.left) / Math.max(r.width, 1);
+  return Math.round(Math.max(0, Math.min(1, f)) * (cur.frames - 1));
+};
+
+function drawTimeline(){
+  if (!cur) return;
+  const a = frac(start), b = frac(end);
+  $("region").style.left = (a * 100) + "%";
+  $("region").style.width = Math.max(0, (b - a) * 100) + "%";
+  $("hStart").style.left = (a * 100) + "%";
+  $("hEnd").style.left = (b * 100) + "%";
+  $("play").style.left = (frac(frame) * 100) + "%";
+}
+
+track.addEventListener("pointerdown", e => {
+  if (!cur) return;
+  if (playing) togglePlay();
+  track.setPointerCapture(e.pointerId);
+  const t = e.target.id;
+  if (t === "hStart") drag = "start";
+  else if (t === "hEnd") drag = "end";
+  else { drag = "play"; setFrame(posToFrame(e)); }
+  e.preventDefault();
+});
+track.addEventListener("pointermove", e => {
+  if (!drag || !cur) return;
+  const f = posToFrame(e);
+  if (drag === "start") setStart(f);
+  else if (drag === "end") setEnd(f);
+  else setFrame(f);
+});
+const endDrag = () => { drag = null; };
+track.addEventListener("pointerup", endDrag);
+track.addEventListener("pointercancel", endDrag);
+
+/* ---------- joint curves ---------- */
+function drawCurves(){
+  const cv = $("curve"), dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  const g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  if (!meta || !meta.qpos || !meta.qpos.length || !cur) return;
+  const q = meta.qpos, T = q.length, J = q[0].length;
+  const x0 = frac(start) * w, x1 = frac(end) * w;
+  g.fillStyle = "rgba(77,163,255,.13)";
+  g.fillRect(x0, 0, Math.max(2, x1 - x0), h);
+  const split = J >= 16 ? 8 : J;   // 16-dim data = left arm (orange) + right arm (green)
+  for (let j = 0; j < J; j++){
+    let lo = Infinity, hi = -Infinity;
+    for (let t = 0; t < T; t++){ const v = q[t][j]; if (v < lo) lo = v; if (v > hi) hi = v; }
+    const rng = Math.max(hi - lo, 1e-6);
+    g.strokeStyle = j < split ? "rgba(255,170,80,.75)" : "rgba(90,235,160,.75)";
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let t = 0; t < T; t++){
+      const x = (t / Math.max(T - 1, 1)) * w;
+      const y = h - 3 - ((q[t][j] - lo) / rng) * (h - 6);
+      if (t) g.lineTo(x, y); else g.moveTo(x, y);
+    }
+    g.stroke();
+  }
+  g.strokeStyle = "#fff"; g.lineWidth = 1.5;
+  g.beginPath();
+  const pxp = frac(frame) * w;
+  g.moveTo(pxp, 0); g.lineTo(pxp, h); g.stroke();
+}
+
+/* ---------- head / tail zoom ---------- */
+const ZOOM_THR = 0.002;   // 0.002 rad/frame ≈ 0.06 rad/s at 30 Hz
+
+function zoomWin(){
+  const v = parseInt($("zwin").value, 10);
+  return Number.isFinite(v) && v > 10 ? v : 200;
+}
+
+function zoomRange(which){
+  const n = cur ? cur.frames : 0;
+  const w = Math.min(zoomWin(), Math.max(2, n - 1));
+  return which === "start" ? [0, w] : [Math.max(0, n - 1 - w), n - 1];
+}
+
+function drawZoomCanvas(cv, a, b, marker){
+  if (!cv || !cur || !meta || !meta.motion || !meta.motion.length) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)){
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  const g = cv.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+
+  const m = meta.motion;
+  const seg = [];
+  let mx = 0;
+  for (let i = a; i <= b; i++){ const v = m[i] || 0; seg.push(v); if (v > mx) mx = v; }
+  mx = Math.max(mx, 1e-5);
+  const n = Math.max(seg.length, 1);
+
+  const yThr = h - 3 - (ZOOM_THR / mx) * (h - 10);
+  g.strokeStyle = "rgba(255,176,32,.6)";
+  g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(0, yThr); g.lineTo(w, yThr); g.stroke();
+  g.setLineDash([]);
+
+  for (let k = 0; k < n; k++){
+    const v = seg[k];
+    const hgt = Math.max(0, (v / mx) * (h - 10));
+    const x = k / n * w;
+    g.fillStyle = v >= ZOOM_THR ? "rgba(77,163,255,.9)" : "rgba(139,147,165,.42)";
+    g.fillRect(x, h - 3 - hgt, Math.max(1, w / n - 0.4), hgt);
+  }
+
+  if (marker >= a && marker <= b){
+    const x = (marker - a) / n * w;
+    g.strokeStyle = "#fff";
+    g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
+  }
+
+  g.fillStyle = "#8b93a5";
+  g.font = "10px system-ui";
+  g.fillText(String(a), 3, 11);
+  g.textAlign = "right"; g.fillText(String(b), w - 3, 11); g.textAlign = "left";
+  g.fillStyle = "rgba(255,176,32,.85)";
+  g.fillText("峰值 " + (mx * 1000).toFixed(2) + " mrad/帧", 3, h - 4);
+}
+
+function drawZoom(){
+  if (!cur || !meta || !meta.motion || !meta.motion.length) return;
+  const [ha, hb] = zoomRange("start");
+  const [ta, tb] = zoomRange("end");
+  drawZoomCanvas($("zoomHead"), ha, hb, start);
+  drawZoomCanvas($("zoomTail"), ta, tb, end);
+  const mv = i => (meta.motion[i] || 0) * 1000;
+  $("zHeadInfo").innerHTML = "起点 <b>" + start + "</b> · " + mv(start).toFixed(2) + " mrad";
+  $("zTailInfo").innerHTML = "终点 <b>" + end + "</b> · " + mv(end).toFixed(2) + " mrad";
+}
+
+function zoomToFrame(e, which){
+  const cv = e.currentTarget;
+  const r = cv.getBoundingClientRect();
+  const f = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(r.width, 1)));
+  const [a, b] = zoomRange(which);
+  const idx = Math.round(a + f * (b - a));
+  if (which === "start") setStart(idx); else setEnd(idx);
+}
+
+function autoLocate(which){
+  if (!cur || !meta || !meta.motion || !meta.motion.length) return;
+  const m = meta.motion, n = cur.frames;
+  if (which === "start"){
+    for (let i = 0; i < n; i++){ if ((m[i] || 0) >= ZOOM_THR){ setStart(Math.max(0, i - 1)); return; } }
+    setStart(0);
+  } else {
+    for (let i = n - 1; i >= 0; i--){ if ((m[i] || 0) >= ZOOM_THR){ setEnd(Math.min(n - 1, i + 1)); return; } }
+    setEnd(n - 1);
+  }
+}
+
+/* ---------- playback ---------- */
+let raf = null, last = 0, acc = 0;
+function togglePlay(){
+  playing = !playing;
+  $("bPlay").textContent = playing ? "暂停" : "播放";
+  if (playing){ last = performance.now(); acc = 0; raf = requestAnimationFrame(tick); }
+  else if (raf){ cancelAnimationFrame(raf); raf = null; }
+}
+function tick(now){
+  if (!playing || !cur) return;
+  const dt = now - last; last = now;
+  acc += dt * speed;
+  const msPerFrame = 1000 / Math.max(cur.hz || 30, 1);
+  while (acc >= msPerFrame){
+    acc -= msPerFrame;
+    if (frame >= cur.frames - 1){ togglePlay(); return; }
+    setFrame(frame + 1);
+  }
+  raf = requestAnimationFrame(tick);
+}
+
+/* ---------- wiring ---------- */
+$("bPlay").onclick = togglePlay;
+$("bPrev").onclick = () => setFrame(frame - 1);
+$("bNext").onclick = () => setFrame(frame + 1);
+$("bPrev30").onclick = () => setFrame(frame - 30);
+$("bNext30").onclick = () => setFrame(frame + 30);
+$("bSetStart").onclick = () => setStart(frame);
+$("bSetEnd").onclick = () => setEnd(frame);
+$("bAll").onclick = () => { start = 0; end = cur.frames - 1; syncInputs(); commit(); setFrame(frame); };
+$("bClear").onclick = async () => {
+  delete selection[cur.name];
+  start = 0; end = cur.frames - 1; syncInputs(); renderList();
+  const p = {}; p[cur.name] = null;
+  await post(p);
+  setFrame(frame);
+};
+$("bSave").onclick = async () => {
+  const p = {}; p[cur.name] = {start: start, end: end};
+  await post(p);
+  const i = episodes.findIndex(e => e.name === cur.name);
+  const next = episodes[i + 1];
+  if (next && !next.error) openEpisode(next.name);
+};
+$("iStart").onchange = e => setStart(+e.target.value);
+$("bDel").onclick = async () => {
+  if (!cur) return;
+  const ep = cur;
+  const ok = confirm("删除 " + ep.name + " ？\n\n文件会移动到移动硬盘的 .trash 目录（可恢复），\n并从 selection.json 里移除。");
+  if (!ok) return;
+  try{
+    const r = await (await fetch("/api/episode?file=" + encodeURIComponent(ep.name),
+                                 {method: "DELETE"})).json();
+    if (r.error){ $("saved").textContent = "删除失败: " + r.error; return; }
+    if (playing) togglePlay();
+    selection = r.selection || {};
+    trashInfo = r.trash_info || trashInfo;
+    const i = episodes.findIndex(e => e.name === ep.name);
+    if (i >= 0) episodes.splice(i, 1);
+    cur = null;
+    renderList();
+    updateTrash();
+    $("saved").textContent = "已删除 " + ep.name;
+    const next = episodes[Math.min(Math.max(i, 0), episodes.length - 1)];
+    if (next && !next.error) openEpisode(next.name);
+  }catch(e){
+    $("saved").textContent = "删除失败: " + e.message;
+  }
+};
+$("iEnd").onchange = e => setEnd(+e.target.value);
+$("search").oninput = renderList;
+
+function step(d){
+  if (!cur) return;
+  const i = episodes.findIndex(e => e.name === cur.name);
+  const n = episodes[(i + d + episodes.length) % episodes.length];
+  if (n && !n.error) openEpisode(n.name);
+}
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || !cur) return;
+  if (e.code === "Space"){ togglePlay(); e.preventDefault(); }
+  else if (e.key === "ArrowRight"){ setFrame(frame + (e.shiftKey ? 30 : 1)); e.preventDefault(); }
+  else if (e.key === "ArrowLeft"){ setFrame(frame - (e.shiftKey ? 30 : 1)); e.preventDefault(); }
+  else if (e.key === "["){ setStart(frame); }
+  else if (e.key === "]"){ setEnd(frame + 1); }
+  else if (e.key === "s"){ $("bSave").onclick(); }
+  else if (e.key === ","){ step(-1); }
+  else if (e.key === "."){ step(1); }
+});
+window.addEventListener("resize", () => { drawCurves(); drawTimeline(); drawZoom(); });
+
+/* 首尾放大面板交互 */
+for (const [id, which] of [["zoomHead", "start"], ["zoomTail", "end"]]){
+  const cv = $(id);
+  cv.addEventListener("pointerdown", e => {
+    if (!cur) return;
+    cv.setPointerCapture(e.pointerId);
+    cv.dataset.drag = "1";
+    zoomToFrame(e, which);
+  });
+  cv.addEventListener("pointermove", e => {
+    if (cv.dataset.drag !== "1") return;
+    zoomToFrame(e, which);
+  });
+  cv.addEventListener("pointerup", e => { cv.dataset.drag = ""; });
+  cv.addEventListener("pointercancel", e => { cv.dataset.drag = ""; });
+}
+$("bAutoStart").onclick = () => autoLocate("start");
+$("bAutoEnd").onclick = () => autoLocate("end");
+$("zwin").onchange = () => drawZoom();
+boot();
+</script>
+</body>
+</html>

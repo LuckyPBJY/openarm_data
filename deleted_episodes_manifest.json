@@ -1,0 +1,55 @@
+{
+  "deleted_at": "2026-10-16T15:33:43",
+  "reason": "recorder stall: 3.9-6.9s timestamp gap inside episode, source discontinuity",
+  "cropped_dir": "/media/fsh/Hao Zhao 赵豪/openarm_vla/cropped",
+  "episodes": [
+    {
+      "file": "episode_0.hdf5",
+      "size_bytes": 104937094,
+      "sha256": "59a28da49d99eae8cc91b177a026147e605113f21ce0f9b3577e7a4709f90eca",
+      "frames": 669,
+      "selection": {
+        "start": 64,
+        "end": 732
+      },
+      "gap_after_frame": 292,
+      "gap_seconds": 3.87
+    },
+    {
+      "file": "episode_112.hdf5",
+      "size_bytes": 105290133,
+      "sha256": "64f7e67c7ae190700709cad588987d0a2ebcc2273d23d3c5bc36e4cd2e0fb1be",
+      "frames": 688,
+      "selection": {
+        "start": 63,
+        "end": 750
+      },
+      "gap_after_frame": 342,
+      "gap_seconds": 6.9
+    },
+    {
+      "file": "episode_115.hdf5",
+      "size_bytes": 118672866,
+      "sha256": "cb776f529f94f2c0ab74bb92ae00a7f0415bb92c9445625104cce2c05d89b359",
+      "frames": 765,
+      "selection": {
+        "start": 61,
+        "end": 825
+      },
+      "gap_after_frame": 340,
+      "gap_seconds": 5.42
+    },
+    {
+      "file": "episode_203.hdf5",
+      "size_bytes": 156233210,
+      "sha256": "e8302ade03f74bced399bcdb400c5958709e982bf9a848387c6d8e04e08bac40",
+      "frames": 411,
+      "selection": {
+        "start": 56,
+        "end": 466
+      },
+      "gap_after_frame": 230,
+      "gap_seconds": 4.509
+    }
+  ]
+}
